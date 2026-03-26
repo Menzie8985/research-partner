@@ -1,0 +1,22 @@
+# Render Blueprint：在 Render Dashboard → New → Blueprint 粘贴本仓库并关联此文件
+# 密钥类变量请在控制台手动添加，勿提交进 Git
+#
+# https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: research-partner-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.8"
+      # 在 Render 控制台补充（同步写入）：
+      # OPENAI_API_KEY, OPENAI_BASE_URL, OPENAI_MODEL
+      # JWT_SECRET（长随机串）
+      # CORS_ORIGINS=https://你的前端.vercel.app
+      # 可选：HTTP_PROXY, HTTPS_PROXY

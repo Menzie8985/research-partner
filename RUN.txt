@@ -1,0 +1,25 @@
+科研伙伴 Agent — 本地运行（MVP）
+
+1) 后端
+   cd research-partner/backend
+   python3 -m venv .venv && source .venv/bin/activate  # Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+   cp .env.example .env
+   # 编辑 .env：填写 OPENAI_API_KEY（或兼容接口），可选 SEMANTIC_SCHOLAR_API_KEY
+   uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+2) 前端
+   cd research-partner/web
+   npm install
+   npm run dev
+   浏览器打开 http://127.0.0.1:5173 （API 通过 Vite 代理到 8000）
+
+3) 浏览器插件
+   Chrome → 扩展程序 → 开发者模式 → 加载已解压的扩展程序 → 选择 research-partner/extension
+   在 Web 登录后，从 Local Storage 复制 rp_token 粘贴到插件，API 根填 http://127.0.0.1:8000
+
+验收自检（对照需求文档第 6 节）：
+注册 → 建会话 → 绑定课题 → 改课题名 → 添加任务并勾选完成 → 设置里开关激励 → 配置英文关键词 → 文献页检索/刷新 → 上传文件 → 会话中带附件提问。
+
+4) 公网作品集（路线 B：Render 后端 + Vercel 前端）
+   见项目内 DEPLOY.md 分步说明。

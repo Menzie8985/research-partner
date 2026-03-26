@@ -1,0 +1,9 @@
+# Netlify：新建站点时 Base directory 选 web，或把本文件放在 web/ 下用默认配置
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

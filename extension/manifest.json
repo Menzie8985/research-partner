@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "科研伙伴 Agent",
+  "description": "与 Web 同账号：打开面板、携带当前页标题/链接、拉取会话列表（需先在 Web 登录并粘贴 Token）。",
+  "version": "0.1.0",
+  "permissions": ["storage", "activeTab", "scripting", "tabs"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*", "https://*/*"],
+  "action": {
+    "default_title": "科研伙伴",
+    "default_popup": "popup.html"
+  }
+}

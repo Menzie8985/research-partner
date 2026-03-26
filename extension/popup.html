@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      body {
+        width: 320px;
+        font-family: system-ui, sans-serif;
+        padding: 10px;
+        margin: 0;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        margin-top: 8px;
+      }
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 4px;
+      }
+      button {
+        margin-top: 10px;
+        width: 100%;
+        padding: 8px;
+        cursor: pointer;
+      }
+      pre {
+        font-size: 11px;
+        white-space: pre-wrap;
+        max-height: 160px;
+        overflow: auto;
+        background: #f4f4f5;
+        padding: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <strong>科研伙伴</strong>
+    <p style="font-size: 12px; color: #555">
+      在 Web 登录后，打开开发者工具 → Application → Local Storage → 复制 <code>rp_token</code> 到下方（同账号）。
+    </p>
+    <label>API 根地址（后端，默认 8000 端口）</label>
+    <input id="base" type="text" value="http://127.0.0.1:8000" />
+    <label>Bearer Token</label>
+    <input id="token" type="password" placeholder="粘贴 rp_token" />
+    <button id="save" type="button">保存配置</button>
+    <button id="openWeb" type="button">打开 Web 应用</button>
+    <button id="ctx" type="button">读取当前页标题与链接</button>
+    <button id="sessions" type="button">拉取会话列表</button>
+    <pre id="out"></pre>
+    <script src="popup.js"></script>
+  </body>
+</html>
